@@ -1,0 +1,8 @@
+# Copy of AcrylicShrimp/pukey-ai v8-champion tag crates/pukey-blas (MIT OR Apache-2.0) for local baseline runs.
+[package]
+name = "pukey-blas"
+version = "0.1.0-v8"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "pukey-ai v8-champion BLAS shim (reference copy)"
+build = "build.rs"

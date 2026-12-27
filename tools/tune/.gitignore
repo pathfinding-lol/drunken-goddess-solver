@@ -1,0 +1,9 @@
+# local training environment and generated data (regenerate with tools/tune/README.md)
+.venv/
+__pycache__/
+*.pyc
+data/*.f32
+data/*.labels
+data/ddp_selftest.rvw*
+gen_value_data/target/
+gen_value_data_v8/target/

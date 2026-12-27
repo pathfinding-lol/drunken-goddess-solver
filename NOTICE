@@ -1,0 +1,65 @@
+# NOTICE
+
+`reflux-solver` is licensed under the MIT License (see [`LICENSE`](LICENSE)).
+It includes or is derived from the following third-party work.
+
+## pukey-ai — AcrylicShrimp/pukey-ai
+
+- Source: <https://github.com/AcrylicShrimp/pukey-ai>
+- License: **MIT OR Apache-2.0** (declared in the upstream `README.md` and `Cargo.toml`; the
+  upstream repository does not ship a separate license file. The Apache-2.0 text is included at
+  [`licences/Apache-2.0.txt`](licences/Apache-2.0.txt); the MIT terms are in the upstream
+  repository)
+- Commits used: `main` at `3c5293d` ("Fix 6 Ver.1.0.2 simulator discrepancies from Issue #1",
+  2026-12-23) and the `v8-champion` tag
+- Copyright: the pukey-ai authors (AcrylicShrimp and contributors)
+
+What this project takes from pukey-ai, and where it lives:
+
+| Component here | Upstream | Use |
+|---|---|---|
+| `reference/pukey-ai/main/`, `reference/pukey-ai/v8-champion/` | full clone of the repository at the two commits | offline reference for rules, simulator and benchmark numbers. Not included in this repository. |
+| `reference/pukey-ai_game-rules.md` | `docs/game-rules.md` | decoded Ver.1.0.2 rules specification used to build the solver |
+| `data/*.json` | `data/*.json` | numeric game tables (drinks, tricks, rules, souls, decks, Fam AI) |
+| `reference/pukey-ai_PukeyHelper_main.lua` | `mods/ue4ss/PukeyHelper/Scripts/main.lua` | reference for the in-game UE property names used by the live reader |
+| `vendor/pukey-sim`, `vendor/pukey-engine`, `vendor/pukey-blas` | `crates/pukey-sim`, `crates/pukey-engine`, `crates/pukey-blas` at `3c5293d` | pure-Rust simulator, `.pukey` CPU inference and Belief Expectimax Search. `pukey-sim` and `pukey-blas` source is unmodified; `pukey-engine/src/cpu_infer.rs` has our changes (see below); the manifests are standalone (see `vendor/README.md` and `vendor/pukey-sim/PROVENANCE.md`) |
+| `tools/pukey-ref/engines/` | the same three crates at `v8-champion` | unmodified copies, renamed `*-v8`, for the local baseline harness that reproduces pukey-ai's published v8 benchmark setup |
+| pukey-ai release weights (`v8-champion`, `v9-student`: `model.pukey`) | GitHub release assets | upstream trained weights, used locally only as baselines and to generate training rollouts. Not included in this repository. |
+| `models/value_v2.rvw` | trained here | our rest-of-run value model, trained on rollouts of the released `v9-student` actor in the vendored fixed-rule simulator; no pukey-ai weights were modified or redistributed in this file |
+| `models/value_v1.rvw` | trained here | historical value model trained on v8-simulator rollouts; kept for reference |
+| `models/gate_critic.gcm` | trained here | compact critic for the optional pick gate (`REFLUX_GATE_CRITIC`, off by default), embedded in the binary |
+
+### Changes to vendored pukey-engine
+
+`vendor/pukey-engine` is a copy of `AcrylicShrimp/pukey-ai` `crates/pukey-engine` at commit
+`3c5293d`, used under MIT OR Apache-2.0. Changes made by this project (bruhger12 / reflux-solver):
+
+- `vendor/pukey-engine/src/cpu_infer.rs`: added exact hardware-FMA matvec helpers and split
+  (high/low) weight packing, the batched same-order critic forward
+  (`infer_critic_batch_same_order`), the AVX2/FMA input split and vector SiLU, and exactness
+  tests that compare these paths with the scalar code.
+- `vendor/pukey-sim/Cargo.toml`, `vendor/pukey-engine/Cargo.toml`, `vendor/pukey-blas/Cargo.toml`:
+  standalone manifests instead of upstream workspace inheritance.
+- `vendor/pukey-sim/src/` and `vendor/pukey-blas/src/`: unchanged from upstream.
+
+The copy of `pukey-engine/src/cpu_infer.rs` under `tools/pukey-ref/engines/pukey-engine-v8/` is
+the unmodified `v8-champion` version; it does not contain these changes.
+
+The `reflux-solver` turn solver, continuation table, Change analysis, campaign layer, live
+reader, web UI and the `reflux` agent are original code in this repository. The campaign layer's
+metric definitions follow `crates/pukey-ai/src/eval.rs` so that numbers compare directly.
+
+## Inter font — rsms/inter
+
+- Source: <https://github.com/rsms/inter>
+- License: **SIL Open Font License 1.1** (Copyright (c) 2016 The Inter Project Authors; full
+  license text: [`licences/OFL-1.1.txt`](licences/OFL-1.1.txt))
+- Used: the variable Inter font in `ui/fonts/inter-variable.woff2`, also embedded as base64 in
+  `ui/style.css`. The font file is unmodified.
+
+## Game
+
+**Drunken Goddess Reflux / PUKEY GODDESS SHOT TRICK** © Alliance Arts / WHO YOU.
+This is an unofficial fan-made tool. It is not affiliated with or endorsed by the developers or
+publishers. The game folder is never modified; the live reader only opens the game process for
+reading.

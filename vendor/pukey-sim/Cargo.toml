@@ -1,0 +1,13 @@
+# Vendored from AcrylicShrimp/pukey-ai (crates/pukey-sim), MIT OR Apache-2.0.
+# See NOTICE and vendor/README.md. Local changes: standalone Cargo.toml; no code changes.
+[package]
+name = "pukey-sim"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Pure-Rust 99-round Challenge simulator and belief tracker for Drunken Goddess Reflux (pukey-ai, vendored)"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

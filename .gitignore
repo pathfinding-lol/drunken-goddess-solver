@@ -1,0 +1,34 @@
+# Rust build output
+/target
+target-native/
+target-ui/
+tools/**/target/
+**/*.rs.bk
+*.pdb
+*.exe
+*.bin
+*.err
+.DS_Store
+.live_notes.local.md
+
+# Local data, run folders and environments
+tools/policy/data/
+tools/policy/runs/
+tools/policy/.venv/
+tools/tune/data/
+tools/tools/
+__pycache__/
+benchmarks/
+.freebuff/
+
+# Reference clones and model weights not redistributed in this repository
+reference/pukey-ai/
+models/*.pukey
+models/*.gcm
+!models/gate_critic.gcm
+models/*.fgc
+models/value_v3.rvw
+models/value_v4.rvw
+
+# Private working notes
+tools/policy/OVERNIGHT_STATE.md

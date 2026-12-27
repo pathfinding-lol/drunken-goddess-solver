@@ -1,0 +1,27 @@
+# Local reference / baseline harness for pukey-ai (AcrylicShrimp/pukey-ai, MIT OR Apache-2.0).
+# Not part of the reflux-solver crate. Evaluates the released v8 weights with either:
+#   --engine v8    reference/pukey-ai/v8-champion crates (the code behind the published numbers)
+#   --engine main  vendored main-branch crates in vendor/ (fixed Ver.1.0.2 rules)
+[package]
+name = "pukey-ref"
+version = "0.2.0"
+edition = "2024"
+description = "Local baseline harness: pukey-ai v8 policy and belief search on seeded 99-round runs"
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pukey-sim-v8 = { package = "pukey-sim", path = "engines/pukey-sim-v8" }
+pukey-engine-v8 = { package = "pukey-engine", path = "engines/pukey-engine-v8" }
+pukey-sim-main = { package = "pukey-sim", path = "../../vendor/pukey-sim" }
+pukey-engine-main = { package = "pukey-engine", path = "../../vendor/pukey-engine" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,22 @@
+# Vendored from AcrylicShrimp/pukey-ai (crates/pukey-engine), MIT OR Apache-2.0.
+# See NOTICE and vendor/README.md. Local changes: standalone Cargo.toml; src/cpu_infer.rs
+# has our FMA, split-weight and batched-critic additions.
+[package]
+name = "pukey-engine"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "LibTorch-free pure-Rust CPU inference, .pukey weight codec and Belief Expectimax Search for Drunken Goddess Reflux (pukey-ai, vendored)"
+
+[dependencies]
+anyhow = "1"
+pukey-blas = { path = "../pukey-blas" }
+pukey-sim = { path = "../pukey-sim" }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+# The exact-math hardware-FMA matvec fast path needs a target_feature function; all unsafe
+# code is confined to cpu_infer's fma_exact / matvec_bias_split_fma helpers.
+unsafe_code = "warn"

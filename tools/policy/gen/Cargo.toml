@@ -1,0 +1,18 @@
+# Standalone data generator for actor policy fine-tuning (tools/policy/train_policy.py).
+# It is its own workspace so it never joins (or changes) the root crate's build.
+[package]
+name = "policy_gen"
+version = "0.1.0"
+edition = "2021"
+description = "Generates (obs, mask, target action, weight) shards from the fast sim for policy fine-tuning"
+
+[workspace]
+
+[dependencies]
+pukey-sim = { path = "../../../vendor/pukey-sim" }
+pukey-engine = { path = "../../../vendor/pukey-engine" }
+reflux-solver = { path = "../../.." }
+
+[profile.release]
+opt-level = 3
+codegen-units = 4

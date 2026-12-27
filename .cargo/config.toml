@@ -1,0 +1,7 @@
+# speed5: default host build enables AVX (256-bit float mul/add, no FMA).
+# AVX float multiply/add has the same IEEE round-to-nearest results as SSE2, and without the
+# `fma` feature no contraction happens, so the played action stream stays byte-identical to the
+# baseline build (verified by action dumps and paired runs in tools/policy/runs/speed5/).
+# Requires an x86-64 CPU with AVX (Intel Sandy Bridge 2011+ / AMD Bulldozer 2011+).
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "target-feature=+avx"]

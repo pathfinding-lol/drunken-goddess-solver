@@ -1,0 +1,17 @@
+{
+  "you": { "alcohol": 14, "max": 22 },
+  "femme": { "alcohol": 18, "max": 36 },
+  "shelf": ["hellquila", "satavodka", "hellmouth"],
+  "hand": {
+    "check": 1,
+    "demonsBlessing": 1,
+    "bell": 1,
+    "doubleFist": 1,
+    "coolOff": 1
+  },
+  "ranks": { "check": 1 },
+  "passive": { "liver": 1, "buzz": 0 },
+  "rules": { "double": true },
+  "unlocked": ["asmoretto", "belphemead", "satavodka", "mammotreau"],
+  "change": { "free": 2, "paid": 0, "base": 20, "coins": 120 }
+}

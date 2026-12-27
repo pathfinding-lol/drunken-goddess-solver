@@ -1,0 +1,12 @@
+# Vendored from AcrylicShrimp/pukey-ai (crates/pukey-blas), MIT OR Apache-2.0.
+# See NOTICE and vendor/README.md. Local changes: standalone Cargo.toml; no code changes.
+[package]
+name = "pukey-blas"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Tiny BLAS shim (CBLAS on macOS/Linux, pure-Rust fallback elsewhere) for pukey-engine (vendored)"
+build = "build.rs"
+
+[lints.rust]
+unsafe_code = "deny"

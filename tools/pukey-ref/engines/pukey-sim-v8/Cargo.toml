@@ -1,0 +1,14 @@
+# Copy of AcrylicShrimp/pukey-ai v8-champion tag crates/pukey-sim (MIT OR Apache-2.0) for local baseline runs.
+# Source files are unchanged. Only this standalone Cargo.toml and a pre-release version suffix differ,
+# so both the v8-champion and main-branch crates can be linked into one harness binary.
+[package]
+name = "pukey-sim"
+version = "0.1.0-v8"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "pukey-ai v8-champion simulator (reference copy)"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

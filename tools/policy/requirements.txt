@@ -1,0 +1,8 @@
+# Policy training environment (tools/policy/.venv, Python 3.12.10, Windows x86_64).
+# Install with:
+#   py -3.12 -m venv tools/policy/.venv
+#   tools/policy/.venv/Scripts/python.exe -m pip install -r tools/policy/requirements.txt
+# torch comes from the CUDA 13.0 wheel index:
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+numpy==2.5.5

@@ -1,0 +1,45 @@
+[package]
+name = "reflux-solver"
+version = "0.1.0"
+edition = "2021"
+description = "Exact turn solver and live advisor for Drunken Goddess Reflux (PUKEY GODDESS SHOT TRICK)"
+license = "MIT"
+repository = "https://github.com/pathfinding-lol/drunken-goddess-solver"
+default-run = "reflux-solver"
+
+[features]
+# Opt-in instrumentation; the default build compiles neither.
+# speed-profile: timing/count counters + REFLUX_PROFILE_OUT / REFLUX_PROFILE output.
+# action-dump: per-episode action bytes to <REFLUX_ACTION_DUMP>/<seed>.bin.
+speed-profile = []
+action-dump = []
+
+[lib]
+name = "reflux_solver"
+path = "src/lib.rs"
+
+[[bin]]
+name = "reflux-solver"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+pukey-sim = { path = "vendor/pukey-sim" }
+pukey-engine = { path = "vendor/pukey-engine" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+    "Win32_System_LibraryLoader",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

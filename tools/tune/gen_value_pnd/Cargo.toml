@@ -1,0 +1,31 @@
+[package]
+name = "gen_value_pnd"
+version = "0.1.0"
+edition = "2021"
+description = "Generates rest-of-run value training data with p_clear and p_nd labels from seeded 99-round campaigns (tools/tune)"
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pukey-sim = { path = "../../../vendor/pukey-sim" }
+pukey-engine = { path = "../../../vendor/pukey-engine" }
+# Feature extraction is shared by path-including src/value_model.rs (see top of src/main.rs),
+# so this tool does not build the whole reflux-solver crate.
+
+[[bin]]
+name = "gen_value_pnd"
+path = "src/main.rs"
+
+[[bin]]
+name = "check_value_model"
+path = "src/bin/check_model.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

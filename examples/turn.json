@@ -1,0 +1,7 @@
+{
+  "you": { "alcohol": 19, "max": 23 },
+  "femme": { "alcohol": 41, "max": 45 },
+  "shelf": ["hellquila", "hellmouth", "hellmouth"],
+  "hand": { "check": 1 },
+  "change": { "free": 1, "paid": 0, "base": 10, "coins": 100 }
+}
