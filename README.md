@@ -13,7 +13,19 @@ Turn solver for **Drunken Goddess Reflux** (also known as **Pukey Goddess Shot T
 
 ## Quick start
 
-You need Rust (stable). Install it from <https://rustup.rs>, or run
+### Prebuilt exe for Windows
+
+On 64-bit Windows you can run the prebuilt exe instead of building. Download
+[`reflux-solver-windows-x64.exe`](https://github.com/pathfinding-lol/drunken-goddess-solver/releases/tag/v0.1.0)
+from the v0.1.0 release, rename it to `reflux-solver.exe` if you like, then run it.
+
+It needs no files beside it: the solver models, game data and web UI are built into the exe.
+Run `reflux-solver.exe` with no arguments to start the web UI at http://127.0.0.1:8787.
+The release also has a `sha256.txt` checksum file.
+
+### Build from source
+
+To build it yourself, you need Rust (stable). Install it from <https://rustup.rs>, or run
 `winget install Rustlang.Rustup`.
 
 ```powershell
