@@ -89,6 +89,7 @@
     liveBusy: false,
     liveTimer: null,
     lastLiveKey: '',
+    scrollOnResult: false,
   };
 
   function el(tag, cls, text) {
@@ -187,6 +188,7 @@
     for (const card of CARDS) {
       const row = el('div', 'hand-row');
       row.dataset.card = card.key;
+      row.title = card.name + ' \u2014 ' + card.desc;
 
       const info = el('div', 'hand-info');
       const name = el('div', 'hand-name');
@@ -655,28 +657,52 @@
     }
   }
 
+  let evRaf = 0;
+  let evShown = null;
+  function animateEv(node, target, finalText) {
+    if (!node) return;
+    cancelAnimationFrame(evRaf);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const from = evShown === null ? (reduce ? target : 0) : evShown;
+    evShown = target;
+    if (reduce) {
+      node.textContent = finalText;
+      return;
+    }
+    const start = performance.now();
+    const dur = 760;
+    const ease = (t) => 1 - Math.pow(1 - t, 4);
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      if (t < 1) {
+        node.textContent = pct(from + (target - from) * ease(t));
+        evRaf = requestAnimationFrame(step);
+      } else {
+        node.textContent = finalText;
+      }
+    };
+    evRaf = requestAnimationFrame(step);
+  }
+
   function renderResult(out) {
+    const scrollToResult = app.scrollOnResult;
+    app.scrollOnResult = false;
     $('result-empty').hidden = true;
     $('result').hidden = false;
 
     $('result-meta').textContent = (out.solver || 'reflux-solver') + ' v' + (out.version || '?');
     $('footer-version').textContent = (out.solver || 'reflux-solver') + ' v' + (out.version || '?');
-    const sideVer = $('sidebar-version');
-    if (sideVer) sideVer.textContent = 'v' + (out.version || '0.1.0');
+    const resEl = $('result');
+    resEl.classList.remove('is-fresh');
+    void resEl.offsetWidth;
+    resEl.classList.add('is-fresh');
 
     const ev = Number(out.ev) || 0;
     const evText = pct(ev);
-    $('res-ev').textContent = evText;
-    const glow = $('res-ev-glow');
-    if (glow) glow.textContent = evText;
+    animateEv($('res-ev'), ev, evText);
     $('res-meter').style.width = clampInt(ev * 100, 0, 100).toFixed(2) + '%';
     const heroLine = $('res-hero-line');
-    if (heroLine) {
-      heroLine.setAttribute('aria-label', 'Round win chance ' + evText);
-      heroLine.classList.remove('sweep');
-      void heroLine.offsetWidth;
-      heroLine.classList.add('sweep');
-    }
+    if (heroLine) heroLine.setAttribute('aria-label', 'Round win chance ' + evText);
 
     const side = $('res-hero-side');
     side.textContent = '';
@@ -717,7 +743,13 @@
     renderChange(out.change);
 
     $('res-model-note').textContent =
-      'Round win chance = win now + draw \u00d7 rematch value + continue \u00d7 next-turn value. Continuation assumes no cards in hand on later turns, no future Femme rules, and one free Change each turn.';
+      'Round win chance = win now + draw \u00d7 rematch value + continue \u00d7 next-turn value. Later turns assume no hand, no future Femme rules, one free Change each turn.';
+
+    // 1000px matches the stacked-layout breakpoint in ui/style.css.
+    const resultCard = document.querySelector('.result-card');
+    if (scrollToResult && resultCard && window.matchMedia('(max-width: 1000px)').matches) {
+      resultCard.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
   }
 
   /* ---------- Live state ---------- */
@@ -778,7 +810,7 @@
         if (manual) {
           const notes = snap && Array.isArray(snap.notes) && snap.notes.length
             ? snap.notes
-            : ['Game not found. Start Drunken Goddess Reflux, enter a match, then press Read from game again.'];
+            : ['No game found. Start Reflux, enter a match, press Read from game.'];
           showLiveStrip(notes, 'warn');
         }
       }
@@ -805,12 +837,14 @@
   function bindEvents() {
     $('state-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      app.scrollOnResult = true;
       solve();
     });
 
     $('btn-example').addEventListener('click', () => {
       app.lastLiveKey = '';
       fillForm(EXAMPLE);
+      app.scrollOnResult = true;
       solve();
     });
 
@@ -850,24 +884,16 @@
     }
     syncRanges();
 
-    const paneScroll = $('pane-scroll');
-    const header = document.querySelector('.header');
-    if (paneScroll && header) {
-      const setScrolled = () => {
-        header.toggleAttribute('data-scrolled', paneScroll.scrollTop > 4);
-      };
-      paneScroll.addEventListener('scroll', setScrolled, { passive: true });
-      setScrolled();
-    }
-
-    const search = $('control-search');
-    const searchClear = $('control-search-clear');
-    if (search) search.addEventListener('input', () => applySearch(search.value));
-    if (searchClear && search) {
-      searchClear.addEventListener('click', () => {
-        search.value = '';
-        applySearch('');
-        search.focus();
+    for (const tab of document.querySelectorAll('.group-tab')) {
+      tab.addEventListener('click', () => setGroup(tab.dataset.group));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const tabs = Array.from(document.querySelectorAll('.group-tab'));
+        const i = tabs.indexOf(tab);
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        setGroup(next.dataset.group);
       });
     }
 
@@ -883,7 +909,6 @@
         setTab(next.dataset.tab);
       });
     }
-    window.addEventListener('resize', positionMarker);
 
     for (const btn of document.querySelectorAll('[data-copy]')) {
       btn.addEventListener('click', () => copyText(btn));
@@ -917,18 +942,6 @@
 
     $('btn-live').addEventListener('click', () => readLive(true));
 
-    const menuBtn = $('btn-menu');
-    const overlay = $('sidebar-overlay');
-    const closeBtn = $('sidebar-close');
-    const openSidebar = () => document.body.classList.add('sidebar-open');
-    const closeSidebar = () => document.body.classList.remove('sidebar-open');
-    if (menuBtn) menuBtn.addEventListener('click', openSidebar);
-    if (overlay) overlay.addEventListener('click', closeSidebar);
-    if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeSidebar();
-    });
-
     $('live-auto').addEventListener('change', () => {
       if ($('live-auto').checked) {
         app.lastLiveKey = '';
@@ -939,14 +952,19 @@
     });
   }
 
-  /* ---------- Tabs, marker, copy ---------- */
+  /* ---------- View tabs, input groups, copy ---------- */
 
-  function positionMarker() {
-    const marker = $('tab-marker');
-    const active = document.querySelector('.tab.is-active');
-    if (!marker || !active) return;
-    marker.style.width = active.offsetWidth + 'px';
-    marker.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+  function setGroup(name) {
+    const solve = document.getElementById('tab-solve');
+    if (!solve) return;
+    for (const tab of solve.querySelectorAll('.group-tab')) {
+      const on = tab.dataset.group === name;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (const panel of solve.querySelectorAll('.group-panel')) {
+      panel.hidden = panel.dataset.group !== name;
+    }
   }
 
   function setTab(name) {
@@ -961,39 +979,8 @@
     }
     const title = $('pane-title');
     if (title) title.textContent = name === 'campaign' ? 'Campaign' : name === 'start' ? 'Start' : 'Solve';
-    document.body.classList.remove('sidebar-open');
-    const scroll = $('pane-scroll');
+    const scroll = document.querySelector('.main');
     if (scroll) scroll.scrollTop = 0;
-    positionMarker();
-  }
-
-  /* ---------- Control search (Spicy sidebar search) ---------- */
-
-  function applySearch(raw) {
-    const term = (raw || '').trim().toLowerCase();
-    const solve = document.getElementById('tab-solve');
-    const clear = $('control-search-clear');
-    if (clear) clear.hidden = !term;
-    if (!solve) return;
-    let any = false;
-    for (const group of solve.querySelectorAll('.controls-col .section')) {
-      const rows = group.querySelectorAll('.mrow, .hand-row, .cmd-row');
-      let visible = 0;
-      if (rows.length) {
-        for (const row of rows) {
-          const hit = !term || row.textContent.toLowerCase().includes(term);
-          row.hidden = !hit;
-          if (hit) visible++;
-        }
-      } else {
-        const hit = !term || group.textContent.toLowerCase().includes(term);
-        visible = hit ? 1 : 0;
-      }
-      group.hidden = visible === 0;
-      if (visible > 0) any = true;
-    }
-    const empty = $('search-empty');
-    if (empty) empty.hidden = any || !term;
   }
 
   function copyText(btn) {
@@ -1034,10 +1021,10 @@
     buildRevealedSelects();
     buildHandList();
     bindEvents();
+    setGroup('hand');
     setTab('solve');
     fillForm(EXAMPLE);
     solve();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionMarker);
   }
 
   if (document.readyState === 'loading') {

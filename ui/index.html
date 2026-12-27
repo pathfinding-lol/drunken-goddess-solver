@@ -9,156 +9,111 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="shell" id="app">
-    <!-- ============ MONOCHROME SIDEBAR ============ -->
-    <aside class="sidebar" id="sidebar" aria-label="Navigation">
-      <div class="sidebar-top">
-        <div class="brand">
-          <svg class="logo" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
-            <circle cx="8" cy="8" r="2.4" fill="currentColor"/>
-          </svg>
-          <span class="brand-name">Reflux Solver</span>
-        </div>
-        <button class="icon-ghost sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+  <div class="app" id="app">
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-name">Reflux Solver</span>
       </div>
 
-      <div class="sidebar-search input-wrapper">
-        <span class="input-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </span>
-        <input class="input with-icon" id="control-search" type="search" placeholder="Search controls" autocomplete="off" aria-label="Search controls">
-        <button class="search-clear" id="control-search-clear" type="button" aria-label="Clear search" hidden>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      <nav class="view-tabs" role="tablist" aria-label="Views">
+        <button class="tab view-tab is-active" role="tab" type="button" data-tab="solve" aria-selected="true" aria-controls="tab-solve">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>Solve</span>
         </button>
-      </div>
-
-      <nav class="nav" aria-label="Views">
-        <div class="nav-list" role="tablist" aria-label="Views">
-          <button class="tab nav-link is-active" role="tab" type="button" data-tab="solve" aria-selected="true" aria-controls="tab-solve">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            <span class="nav-label">Solve</span>
-          </button>
-          <button class="tab nav-link" role="tab" type="button" data-tab="campaign" aria-selected="false" aria-controls="tab-campaign">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-            <span class="nav-label">Campaign</span>
-          </button>
-          <button class="tab nav-link" role="tab" type="button" data-tab="start" aria-selected="false" aria-controls="tab-start">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-            <span class="nav-label">Start</span>
-          </button>
-        </div>
-
-        <div class="nav-secondary">
-          <button class="tab nav-link" id="btn-example" type="button">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            <span class="nav-label">Load example</span>
-          </button>
-          <button class="tab nav-link" id="btn-reset" type="button">
-            <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            <span class="nav-label">Reset state</span>
-          </button>
-        </div>
-
-        <div class="sidebar-worked">
-          <div class="sidebar-worked-label">Worked example</div>
-          <p>Blind pick: <strong>33.3% win</strong>, <strong>33.3% bust</strong>.</p>
-          <p>With Check: <strong>50% win</strong>, <strong>0% bust</strong>, <strong>EV 70.3%</strong>.</p>
-        </div>
+        <button class="tab view-tab" role="tab" type="button" data-tab="campaign" aria-selected="false" aria-controls="tab-campaign">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>Campaign</span>
+        </button>
+        <button class="tab view-tab" role="tab" type="button" data-tab="start" aria-selected="false" aria-controls="tab-start">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          <span>Start</span>
+        </button>
       </nav>
 
-      <div class="sidebar-foot">
-        <span class="badge badge-subtle badge-sm" id="sidebar-version">v0.1.0</span>
-        <p class="sidebar-note">Offline turn advisor. Live read is read-only.</p>
-      </div>
-    </aside>
-    <div class="sidebar-overlay" id="sidebar-overlay"></div>
-
-    <!-- ============ MAIN ============ -->
-    <main class="main">
-      <header class="header">
-        <button class="icon-ghost hamburger" id="btn-menu" type="button" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      <div class="topbar-tools">
+        <span class="topbar-meta" id="result-meta"></span>
+        <span id="live-status" class="badge badge-outline live-status" aria-live="polite"><span class="live-dot"></span><span id="live-status-text">Game: not attached</span></span>
+        <button id="btn-live" class="btn btn-secondary btn-sm" type="button" title="Read from game" aria-label="Read from game">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          <span class="btn-label">Read from game</span>
         </button>
-        <h1 class="page-title" id="pane-title">Solve</h1>
-        <span class="header-meta" id="result-meta"></span>
+        <label class="switch" for="live-auto" title="Auto-follow the game">
+          <input class="switch-input" type="checkbox" id="live-auto" role="switch" aria-label="Auto-follow the game">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Auto-follow</span>
+        </label>
+      </div>
+    </header>
 
-        <div class="header-tools">
-          <span id="live-status" class="badge badge-outline live-status" aria-live="polite"><span class="live-dot"></span><span id="live-status-text">Game: not attached</span></span>
-          <button id="btn-live" class="btn btn-secondary btn-sm" type="button" title="Read from game" aria-label="Read from game">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-            <span>Read from game</span>
-          </button>
-          <label class="switch" for="live-auto">
-            <input class="switch-input" type="checkbox" id="live-auto" role="switch" aria-label="Auto-follow the game">
-            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-            <span class="switch-label">Auto-follow</span>
-          </label>
-        </div>
-      </header>
+    <h1 class="sr-only" id="pane-title">Solve</h1>
+    <div id="live-strip" class="live-strip" hidden></div>
 
-      <div id="live-strip" class="live-strip" hidden></div>
+    <main class="main" id="pane-scroll">
+      <!-- ======================= SOLVE ======================= -->
+      <section id="tab-solve" class="tab-pane solve-view" role="tabpanel" aria-label="Solve">
+        <div class="bench">
+          <!-- Inputs: table numbers, grouped state controls, Solve action -->
+          <section class="input-pane" aria-labelledby="state-title">
+            <div class="pane-head">
+              <h2 class="pane-title" id="state-title">Table state</h2>
+              <div class="pane-actions">
+                <button id="btn-example" class="btn btn-secondary btn-sm" type="button" title="Load the worked example">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <span>Example</span>
+                </button>
+                <button id="btn-reset" class="btn btn-secondary btn-sm" type="button" title="Reset state">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
 
-      <div class="page" id="pane-scroll">
-        <!-- ======================= SOLVE ======================= -->
-        <section id="tab-solve" class="tab-pane" role="tabpanel" aria-label="Solve">
-          <div class="solve-grid">
-            <section class="controls-col" aria-labelledby="state-title">
-              <h2 class="sr-only" id="state-title">Table state</h2>
-              <form id="state-form" novalidate autocomplete="off">
-
-                <div class="section">
-                  <div class="section-header"><h2 class="section-title">Table</h2><span class="section-note">Alcohol</span></div>
-                  <div class="card">
-                    <div class="mrow mrow-ctl">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Your alcohol</div>
-                        <div class="mrow-sub">Bust at max.</div>
-                      </div>
-                      <div class="mrow-control">
-                        <input id="you-alc-r" class="range" type="range" aria-label="Your current alcohol" min="0" max="23" step="1" value="19">
-                        <input id="you-alc" class="input input-num" type="number" inputmode="numeric" min="0" step="1" value="19" aria-label="Your current alcohol value">
-                      </div>
+            <form id="state-form" novalidate autocomplete="off">
+              <div class="card table-card">
+                <div class="table-grid">
+                  <div class="table-field">
+                    <div class="tf-head"><span class="tf-label">Your alcohol</span><span class="tf-sub">Bust at max.</span></div>
+                    <div class="tf-ctl">
+                      <input id="you-alc-r" class="range" type="range" aria-label="Your current alcohol" min="0" max="23" step="1" value="19">
+                      <input id="you-alc" class="input input-num" type="number" inputmode="numeric" min="0" step="1" value="19" aria-label="Your current alcohol value">
                     </div>
-                    <div class="mrow mrow-ctl">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Your max</div>
-                        <div class="mrow-sub">Alcohol that busts you.</div>
-                      </div>
-                      <div class="mrow-control">
-                        <input id="you-max-r" class="range" type="range" aria-label="Your max alcohol" min="1" max="60" step="1" value="23">
-                        <input id="you-max" class="input input-num" type="number" inputmode="numeric" min="1" step="1" value="23" aria-label="Your max alcohol value">
-                      </div>
+                  </div>
+                  <div class="table-field">
+                    <div class="tf-head"><span class="tf-label">Your max</span><span class="tf-sub">Alcohol that busts you.</span></div>
+                    <div class="tf-ctl">
+                      <input id="you-max-r" class="range" type="range" aria-label="Your max alcohol" min="1" max="60" step="1" value="23">
+                      <input id="you-max" class="input input-num" type="number" inputmode="numeric" min="1" step="1" value="23" aria-label="Your max alcohol value">
                     </div>
-                    <div class="mrow mrow-ctl">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Femme alcohol</div>
-                        <div class="mrow-sub">Her level.</div>
-                      </div>
-                      <div class="mrow-control">
-                        <input id="fem-alc-r" class="range" type="range" aria-label="Femme current alcohol" min="0" max="45" step="1" value="41">
-                        <input id="fem-alc" class="input input-num" type="number" inputmode="numeric" min="0" step="1" value="41" aria-label="Femme current alcohol value">
-                      </div>
+                  </div>
+                  <div class="table-field">
+                    <div class="tf-head"><span class="tf-label">Femme alcohol</span><span class="tf-sub">Her level.</span></div>
+                    <div class="tf-ctl">
+                      <input id="fem-alc-r" class="range" type="range" aria-label="Femme current alcohol" min="0" max="45" step="1" value="41">
+                      <input id="fem-alc" class="input input-num" type="number" inputmode="numeric" min="0" step="1" value="41" aria-label="Femme current alcohol value">
                     </div>
-                    <div class="mrow mrow-ctl">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Femme max</div>
-                        <div class="mrow-sub">Busts her. You win.</div>
-                      </div>
-                      <div class="mrow-control">
-                        <input id="fem-max-r" class="range" type="range" aria-label="Femme max alcohol" min="1" max="60" step="1" value="45">
-                        <input id="fem-max" class="input input-num" type="number" inputmode="numeric" min="1" step="1" value="45" aria-label="Femme max alcohol value">
-                      </div>
+                  </div>
+                  <div class="table-field">
+                    <div class="tf-head"><span class="tf-label">Femme max</span><span class="tf-sub">Busts her. You win.</span></div>
+                    <div class="tf-ctl">
+                      <input id="fem-max-r" class="range" type="range" aria-label="Femme max alcohol" min="1" max="60" step="1" value="45">
+                      <input id="fem-max" class="input input-num" type="number" inputmode="numeric" min="1" step="1" value="45" aria-label="Femme max alcohol value">
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <div class="section">
-                  <div class="section-header"><h2 class="section-title">Hand</h2><span class="section-note">Drunken Deception</span></div>
-                  <div class="card" id="hand-list"></div>
-                  <div class="card">
+              <div class="group-tabs" role="tablist" aria-label="Input groups">
+                <button class="group-tab is-active" role="tab" type="button" data-group="hand" aria-selected="true" aria-controls="group-hand">Hand</button>
+                <button class="group-tab" role="tab" type="button" data-group="shelf" aria-selected="false" aria-controls="group-shelf">Shelf</button>
+                <button class="group-tab" role="tab" type="button" data-group="rules" aria-selected="false" aria-controls="group-rules">Rules</button>
+                <button class="group-tab" role="tab" type="button" data-group="change" aria-selected="false" aria-controls="group-change">Change</button>
+              </div>
+
+              <div class="group-panels">
+                <div class="card group-panel" id="group-hand" data-group="hand" role="tabpanel" aria-label="Hand">
+                  <div id="hand-list"></div>
+                  <div class="passive-row">
                     <div class="mrow mrow-ctl">
                       <div class="mrow-main">
                         <div class="mrow-title">Demon's Liver total</div>
@@ -180,406 +135,386 @@
                   </div>
                 </div>
 
-                <div class="section">
-                  <div class="section-header"><h2 class="section-title">Glasses</h2><span class="section-note">Left · center · right</span></div>
-                  <div class="card">
-                    <div class="mrow mrow-stack">
+                <div class="card group-panel" id="group-shelf" data-group="shelf" role="tabpanel" aria-label="Shelf" hidden>
+                  <div class="mrow mrow-stack">
+                    <div class="mrow-main">
+                      <div class="mrow-title">Three glasses</div>
+                      <div class="mrow-sub">Any order. Specials are +1 or +5.</div>
+                    </div>
+                    <div class="shelf-grid" id="shelf-selects"></div>
+                  </div>
+                  <details class="revealed">
+                    <summary class="mrow revealed-summary">
                       <div class="mrow-main">
-                        <div class="mrow-title">Three glasses</div>
-                        <div class="mrow-sub">Any order. Specials are +1 or +5.</div>
+                        <div class="mrow-title">Revealed positions</div>
+                        <div class="mrow-sub">Count as opened. Check cannot target them again.</div>
                       </div>
-                      <div class="shelf-grid" id="shelf-selects"></div>
-                    </div>
-                    <details class="revealed">
-                      <summary class="mrow revealed-summary">
-                        <div class="mrow-main">
-                          <div class="mrow-title">Revealed positions</div>
-                          <div class="mrow-sub">Count as opened. Check cannot target them again.</div>
-                        </div>
-                      </summary>
-                      <div class="revealed-grid" id="revealed-selects"></div>
-                    </details>
-                  </div>
+                    </summary>
+                    <div class="revealed-grid" id="revealed-selects"></div>
+                  </details>
                 </div>
 
-                <div class="section">
-                  <div class="section-header"><h2 class="section-title">Rules</h2><span class="section-note">Femme, this turn</span></div>
-                  <div class="card">
-                    <div class="mrow mrow-ctl">
-                      <div class="mrow-main">
-                        <div class="mrow-title">ABV &amp; coin multiplier</div>
-                        <div class="mrow-sub">Applies this turn.</div>
-                      </div>
-                      <div class="mrow-control">
-                        <select id="rule-mult" class="field-select" aria-label="ABV and coin multiplier">
-                          <option value="none">None (x1)</option>
-                          <option value="double">Double (x2)</option>
-                          <option value="triple">Triple (x3)</option>
-                        </select>
-                      </div>
+                <div class="card group-panel" id="group-rules" data-group="rules" role="tabpanel" aria-label="Rules" hidden>
+                  <div class="mrow mrow-ctl">
+                    <div class="mrow-main">
+                      <div class="mrow-title">ABV &amp; coin multiplier</div>
+                      <div class="mrow-sub">Applies this turn.</div>
                     </div>
-                    <div class="mrow mrow-stack">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Rule cards</div>
-                        <div class="mrow-sub">Check each active rule.</div>
-                      </div>
-                      <div class="option-grid" id="rule-chips">
-                        <label class="option"><input type="checkbox" data-rule="demonsDecree"><span>Demon's Decree</span></label>
-                        <label class="option"><input type="checkbox" data-rule="lastCall"><span>Last Call</span></label>
-                        <label class="option"><input type="checkbox" data-rule="femmesBlessing"><span>Femme's Blessing</span></label>
-                        <label class="option"><input type="checkbox" data-rule="brainFog"><span>Brain Fog</span></label>
-                        <label class="option"><input type="checkbox" data-rule="trickTax"><span>Trick Tax</span></label>
-                      </div>
-                    </div>
-                    <div class="mrow mrow-stack">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Shelf rules</div>
-                        <div class="mrow-sub">Change odds only.</div>
-                      </div>
-                      <div class="option-grid" id="shelf-rule-chips">
-                        <label class="option"><input type="checkbox" data-rule="waterChaser"><span>Water Chaser</span></label>
-                        <label class="option"><input type="checkbox" data-rule="hellspirytus"><span>Hellspirytus</span></label>
-                        <label class="option"><input type="checkbox" data-rule="astaquila"><span>Astaquila</span></label>
-                        <label class="option"><input type="checkbox" data-rule="suddenDeath"><span>Sudden Death</span></label>
-                        <label class="option"><input type="checkbox" data-rule="armageddon"><span>Armageddon</span></label>
-                      </div>
+                    <div class="mrow-control">
+                      <select id="rule-mult" class="field-select" aria-label="ABV and coin multiplier">
+                        <option value="none">None (x1)</option>
+                        <option value="double">Double (x2)</option>
+                        <option value="triple">Triple (x3)</option>
+                      </select>
                     </div>
                   </div>
-                </div>
-
-                <div class="section">
-                  <div class="section-header"><h2 class="section-title">Specials</h2><span class="section-note">Unlocked · Change odds</span></div>
-                  <div class="card">
-                    <div class="mrow mrow-stack">
-                      <div class="option-grid" id="unlocked-chips">
-                        <label class="option"><input type="checkbox" data-unlocked="lucifabsinthe"><span>Lucifabsinthe <em>+1</em></span></label>
-                        <label class="option"><input type="checkbox" data-unlocked="belphemead"><span>Belphemead <em>+1</em></span></label>
-                        <label class="option"><input type="checkbox" data-unlocked="asmoretto"><span>Asmoretto <em>+1</em></span></label>
-                        <label class="option"><input type="checkbox" data-unlocked="satavodka"><span>Satavodka <em>+5</em></span></label>
-                        <label class="option"><input type="checkbox" data-unlocked="mammotreau"><span>Mammotreau <em>+5</em></span></label>
-                        <label class="option"><input type="checkbox" data-unlocked="leviavit"><span>Leviavit <em>+5</em></span></label>
-                        <label class="option"><input type="checkbox" data-unlocked="beelzebourbon"><span>Beelzebourbon <em>+5</em></span></label>
-                      </div>
+                  <div class="panel-sep"></div>
+                  <div class="mrow mrow-stack">
+                    <div class="mrow-main">
+                      <div class="mrow-title">Rule cards</div>
+                      <div class="mrow-sub">Femme rules active this turn.</div>
+                    </div>
+                    <div class="option-grid" id="rule-chips">
+                      <label class="option"><input type="checkbox" data-rule="demonsDecree"><span>Demon's Decree</span></label>
+                      <label class="option"><input type="checkbox" data-rule="lastCall"><span>Last Call</span></label>
+                      <label class="option"><input type="checkbox" data-rule="femmesBlessing"><span>Femme's Blessing</span></label>
+                      <label class="option"><input type="checkbox" data-rule="brainFog"><span>Brain Fog</span></label>
+                      <label class="option"><input type="checkbox" data-rule="trickTax"><span>Trick Tax</span></label>
+                    </div>
+                  </div>
+                  <div class="panel-sep"></div>
+                  <div class="mrow mrow-stack">
+                    <div class="mrow-main">
+                      <div class="mrow-title">Shelf rules</div>
+                      <div class="mrow-sub">Change odds only.</div>
+                    </div>
+                    <div class="option-grid" id="shelf-rule-chips">
+                      <label class="option"><input type="checkbox" data-rule="waterChaser"><span>Water Chaser</span></label>
+                      <label class="option"><input type="checkbox" data-rule="hellspirytus"><span>Hellspirytus</span></label>
+                      <label class="option"><input type="checkbox" data-rule="astaquila"><span>Astaquila</span></label>
+                      <label class="option"><input type="checkbox" data-rule="suddenDeath"><span>Sudden Death</span></label>
+                      <label class="option"><input type="checkbox" data-rule="armageddon"><span>Armageddon</span></label>
+                    </div>
+                  </div>
+                  <div class="panel-sep"></div>
+                  <div class="mrow mrow-stack">
+                    <div class="mrow-main">
+                      <div class="mrow-title">Specials</div>
+                      <div class="mrow-sub">Unlocked specials change the odds.</div>
+                    </div>
+                    <div class="option-grid" id="unlocked-chips">
+                      <label class="option"><input type="checkbox" data-unlocked="lucifabsinthe"><span>Lucifabsinthe <em>+1</em></span></label>
+                      <label class="option"><input type="checkbox" data-unlocked="belphemead"><span>Belphemead <em>+1</em></span></label>
+                      <label class="option"><input type="checkbox" data-unlocked="asmoretto"><span>Asmoretto <em>+1</em></span></label>
+                      <label class="option"><input type="checkbox" data-unlocked="satavodka"><span>Satavodka <em>+5</em></span></label>
+                      <label class="option"><input type="checkbox" data-unlocked="mammotreau"><span>Mammotreau <em>+5</em></span></label>
+                      <label class="option"><input type="checkbox" data-unlocked="leviavit"><span>Leviavit <em>+5</em></span></label>
+                      <label class="option"><input type="checkbox" data-unlocked="beelzebourbon"><span>Beelzebourbon <em>+5</em></span></label>
                     </div>
                   </div>
                 </div>
 
-                <div class="section">
-                  <div class="section-header"><h2 class="section-title">Change</h2><span class="section-note">Reroll the shelf</span></div>
-                  <div class="card">
-                    <div class="mrow mrow-stack">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Reroll numbers</div>
-                        <div class="mrow-sub">Base: Lv.1 10 · Lv.2 20 · Lv.3 30 · Lv.4 40 · Challenge 50 (60 from round 11). Paid Change k costs k × base × multiplier.</div>
-                      </div>
-                      <div class="change-grid">
-                        <label class="field">
-                          <span>Free Changes left</span>
-                          <input id="ch-free" class="input" type="number" inputmode="numeric" min="0" step="1" value="1">
-                        </label>
-                        <label class="field">
-                          <span>Paid Changes done</span>
-                          <input id="ch-paid" class="input" type="number" inputmode="numeric" min="0" step="1" value="0">
-                        </label>
-                        <label class="field">
-                          <span>Reroll base cost</span>
-                          <input id="ch-base" class="input" type="number" inputmode="numeric" min="1" step="1" value="10">
-                        </label>
-                        <label class="field">
-                          <span>Coins</span>
-                          <input id="ch-coins" class="input" type="number" inputmode="numeric" min="0" step="1" value="100">
-                        </label>
-                      </div>
+                <div class="card group-panel" id="group-change" data-group="change" role="tabpanel" aria-label="Change" hidden>
+                  <div class="mrow mrow-stack">
+                    <div class="mrow-main">
+                      <div class="mrow-title">Reroll numbers</div>
+                      <div class="mrow-sub">Base: Lv.1 10 · Lv.2 20 · Lv.3 30 · Lv.4 40 · Challenge 50 (60 from round 11). Paid Change k costs k × base × multiplier.</div>
                     </div>
-                    <div class="mrow mrow-ctl">
-                      <div class="mrow-main">
-                        <div class="mrow-title">Compare Change with lock in</div>
-                        <div class="mrow-sub">Show the verdict and the shelves after a reroll.</div>
-                      </div>
-                      <div class="mrow-control">
-                        <label class="switch" for="ch-include">
-                          <input class="switch-input" type="checkbox" id="ch-include" role="switch" aria-label="Compare Change with lock in" checked>
-                          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-                        </label>
-                      </div>
+                    <div class="change-grid">
+                      <label class="field">
+                        <span>Free Changes left</span>
+                        <input id="ch-free" class="input" type="number" inputmode="numeric" min="0" step="1" value="1">
+                      </label>
+                      <label class="field">
+                        <span>Paid Changes done</span>
+                        <input id="ch-paid" class="input" type="number" inputmode="numeric" min="0" step="1" value="0">
+                      </label>
+                      <label class="field">
+                        <span>Reroll base cost</span>
+                        <input id="ch-base" class="input" type="number" inputmode="numeric" min="1" step="1" value="10">
+                      </label>
+                      <label class="field">
+                        <span>Coins</span>
+                        <input id="ch-coins" class="input" type="number" inputmode="numeric" min="0" step="1" value="100">
+                      </label>
                     </div>
                   </div>
-                </div>
-
-                <div id="form-error" class="error-box" role="alert" hidden></div>
-                <p class="empty-line" id="search-empty" hidden>No controls match.</p>
-
-                <div class="submit-row">
-                  <button id="btn-solve" class="btn btn-primary btn-md" type="submit">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    <span id="btn-solve-label">Solve turn</span>
-                  </button>
-                  <span class="micro">Enter solves from any field.</span>
-                </div>
-              </form>
-            </section>
-
-            <section class="result-col" aria-labelledby="result-title">
-              <div class="card result-card">
-                <div class="result-head">
-                  <h2 class="section-title" id="result-title">Result</h2>
-                  <span class="micro" id="result-sub">Round win chance with best play</span>
-                </div>
-
-                <div id="result-empty" class="empty">
-                  <div class="empty-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
-                  </div>
-                  <div class="empty-title">No result</div>
-                  <p class="empty-body">Fill the state. Press Solve turn.</p>
-                  <p class="empty-foot">No state solved yet.</p>
-                </div>
-
-                <div id="result" hidden>
-                  <div class="hero">
-                    <div class="hero-best" id="res-hero-side"></div>
-                    <div class="hero-label">Round win chance</div>
-                    <div class="hero-row">
-                      <div class="hero-value" id="res-hero-line" aria-label="Round win chance"><span id="res-ev">-</span></div>
-                      <div class="hero-odds" id="res-odds"></div>
+                  <div class="panel-sep"></div>
+                  <div class="mrow mrow-ctl">
+                    <div class="mrow-main">
+                      <div class="mrow-title">Compare Change with lock in</div>
+                      <div class="mrow-sub">Show the verdict and the shelves after a reroll.</div>
                     </div>
-                    <div class="meter hero-meter" role="img" aria-label="Win chance meter"><span id="res-meter"></span></div>
-                  </div>
-
-                  <div class="outcomes" id="res-outcomes"></div>
-                  <div id="res-warnings" class="warn-box" hidden></div>
-
-                  <div class="result-block">
-                    <div class="block-head"><h3 class="block-title">Best moves</h3><span class="micro">Win chance if you start with this move</span></div>
-                    <div id="res-actions" class="actions"></div>
-                  </div>
-
-                  <div id="res-change-wrap" class="result-block" hidden>
-                    <div class="block-head">
-                      <h3 class="block-title">Change: lock in or reroll</h3>
-                      <span id="res-change-verdict" class="badge"></span>
+                    <div class="mrow-control">
+                      <label class="switch" for="ch-include" title="Compare Change with lock in">
+                        <input class="switch-input" type="checkbox" id="ch-include" role="switch" aria-label="Compare Change with lock in" checked>
+                        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                      </label>
                     </div>
-                    <div id="res-change-body"></div>
                   </div>
-
-                  <div class="result-block">
-                    <div class="block-head"><h3 class="block-title">Line</h3><span class="micro">Follow the branches as they happen</span></div>
-                    <div id="res-plan" class="plan"></div>
-                  </div>
-
-                  <div id="res-model-note" class="model-note micro"></div>
                 </div>
               </div>
-            </section>
-          </div>
-        </section>
 
-        <!-- ======================= CAMPAIGN ======================= -->
-        <section id="tab-campaign" class="tab-pane" role="tabpanel" aria-label="Campaign" hidden>
-          <p class="intro">99-round Challenge runs on the vendored simulator. 64 seeds per column. Pure CPU. Reflux against the pukey-policy baseline. Numbers from <span class="mono">docs/BENCHMARKS.md</span>.</p>
+              <div id="form-error" class="error-box" role="alert" hidden></div>
 
-          <div class="stat-grid">
-            <div class="card tile">
-              <div class="tile-label">Reflux · clear rate</div>
-              <div class="tile-value">89.84%</div>
-              <div class="tile-sub">115 / 128 clears</div>
-            </div>
-            <div class="card tile">
-              <div class="tile-label">Pukey-policy · clear rate</div>
-              <div class="tile-value tile-plain">90.63%</div>
-              <div class="tile-sub">116 / 128 clears</div>
-            </div>
-            <div class="card tile">
-              <div class="tile-label">Reflux · zero-death</div>
-              <div class="tile-value">75.00%</div>
-              <div class="tile-sub">96 / 128 clean runs</div>
-            </div>
-            <div class="card tile">
-              <div class="tile-label">Pukey-policy · zero-death</div>
-              <div class="tile-value tile-plain">74.22%</div>
-              <div class="tile-sub">95 / 128 clean runs</div>
-            </div>
-          </div>
+              <div class="submit-row">
+                <button id="btn-solve" class="btn btn-primary btn-md" type="submit">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span id="btn-solve-label">Solve turn</span>
+                </button>
+                <span class="micro">Enter solves from any field.</span>
+              </div>
+            </form>
+          </section>
 
-          <div class="section">
-            <div class="section-header"><h2 class="section-title">By seed column</h2></div>
-            <div class="compare-grid">
-              <div class="card compare-card">
-                <div class="compare-head">
-                  <span class="compare-title">Seeds 20000–20063</span>
-                  <span class="micro">64 episodes per agent</span>
-                </div>
-                <div class="compare-cols"><span></span><span>reflux</span><span>pukey-policy</span></div>
-                <div class="cmp-row key"><span>Clear rate</span><span class="v-accent">89.06%</span><span>87.50%</span></div>
-                <div class="cmp-row"><span>Clears</span><span class="v-accent">57 / 64</span><span>56 / 64</span></div>
-                <div class="cmp-row"><span>Zero-death</span><span class="v-accent">46 / 64 (71.88%)</span><span>48 / 64 (75.00%)</span></div>
-                <div class="cmp-row"><span>Mean round</span><span class="v-accent">88.66</span><span>87.11</span></div>
-                <div class="cmp-row"><span>Mean LP</span><span class="v-accent">2.48</span><span>2.47</span></div>
-                <div class="cmp-row"><span>Turns per round</span><span class="v-accent">12.31</span><span>11.92</span></div>
-                <div class="cmp-row"><span>Decisions per ep</span><span class="v-accent">7438.2</span><span>7079.7</span></div>
-                <div class="cmp-row"><span>Wall time (s)</span><span class="v-accent">151.6</span><span>134.8</span></div>
+          <!-- Result: always visible beside the inputs on wide screens -->
+          <section class="result-pane" aria-labelledby="result-title">
+            <div class="card result-card">
+              <div class="result-head">
+                <h2 class="section-title" id="result-title">Result</h2>
+                <span class="micro" id="result-sub">Round win chance with best play</span>
               </div>
 
-              <div class="card compare-card">
-                <div class="compare-head">
-                  <span class="compare-title">Seeds 9200000–9200063</span>
-                  <span class="micro">64 episodes per agent</span>
+              <div id="result-empty" class="empty">
+                <div class="empty-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
                 </div>
-                <div class="compare-cols"><span></span><span>reflux</span><span>pukey-policy</span></div>
-                <div class="cmp-row key"><span>Clear rate</span><span class="v-accent">90.62%</span><span>93.75%</span></div>
-                <div class="cmp-row"><span>Clears</span><span class="v-accent">58 / 64</span><span>60 / 64</span></div>
-                <div class="cmp-row"><span>Zero-death</span><span class="v-accent">50 / 64 (78.12%)</span><span>47 / 64 (73.44%)</span></div>
-                <div class="cmp-row"><span>Mean round</span><span class="v-accent">90.27</span><span>93.14</span></div>
-                <div class="cmp-row"><span>Mean LP</span><span class="v-accent">2.58</span><span>2.59</span></div>
-                <div class="cmp-row"><span>Turns per round</span><span class="v-accent">12.46</span><span>11.84</span></div>
-                <div class="cmp-row"><span>Decisions per ep</span><span class="v-accent">7650.3</span><span>7546.8</span></div>
-                <div class="cmp-row"><span>Wall time (s)</span><span class="v-accent">138.5</span><span>122.8</span></div>
+                <div class="empty-title">No result</div>
+                <p class="empty-body">Fill the state. Press Solve turn.</p>
+                <p class="empty-foot">No state solved yet.</p>
+              </div>
+
+              <div id="result" hidden>
+                <div class="hero">
+                  <div class="hero-best" id="res-hero-side"></div>
+                  <div class="hero-label">Round win chance</div>
+                  <div class="hero-row">
+                    <div class="hero-value" id="res-hero-line" aria-label="Round win chance"><span id="res-ev">-</span></div>
+                    <div class="hero-odds" id="res-odds"></div>
+                  </div>
+                  <div class="meter hero-meter" role="img" aria-label="Win chance meter"><span id="res-meter"></span></div>
+                </div>
+
+                <div class="outcomes" id="res-outcomes"></div>
+                <div id="res-warnings" class="warn-box" hidden></div>
+
+                <div class="result-block">
+                  <div class="block-head"><h3 class="block-title">Best moves</h3><span class="micro">Win chance if you start with this move</span></div>
+                  <div id="res-actions" class="actions"></div>
+                </div>
+
+                <div id="res-change-wrap" class="result-block" hidden>
+                  <div class="block-head">
+                    <h3 class="block-title">Change: lock in or reroll</h3>
+                    <span id="res-change-verdict" class="badge"></span>
+                  </div>
+                  <div id="res-change-body"></div>
+                </div>
+
+                <div class="result-block">
+                  <div class="block-head"><h3 class="block-title">Line</h3><span class="micro">Follow the branches as they happen</span></div>
+                  <div id="res-plan" class="plan"></div>
+                </div>
+
+                <div id="res-model-note" class="model-note micro"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ======================= CAMPAIGN ======================= -->
+      <section id="tab-campaign" class="tab-pane view-page" role="tabpanel" aria-label="Campaign" hidden>
+        <h2 class="view-heading">Campaign</h2>
+        <p class="intro">99-round Challenge runs on the vendored simulator. 64 seeds per column. Pure CPU. Reflux against the pukey-policy baseline. Numbers from <span class="mono">docs/BENCHMARKS.md</span>.</p>
+
+        <div class="stat-grid">
+          <div class="card tile">
+            <div class="tile-label">Reflux · clear rate</div>
+            <div class="tile-value">89.84%</div>
+            <div class="tile-sub">115 / 128 clears</div>
+          </div>
+          <div class="card tile">
+            <div class="tile-label">Pukey-policy · clear rate</div>
+            <div class="tile-value tile-plain">90.63%</div>
+            <div class="tile-sub">116 / 128 clears</div>
+          </div>
+          <div class="card tile">
+            <div class="tile-label">Reflux · zero-death</div>
+            <div class="tile-value">75.00%</div>
+            <div class="tile-sub">96 / 128 clean runs</div>
+          </div>
+          <div class="card tile">
+            <div class="tile-label">Pukey-policy · zero-death</div>
+            <div class="tile-value tile-plain">74.22%</div>
+            <div class="tile-sub">95 / 128 clean runs</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header"><h2 class="section-title">By seed column</h2></div>
+          <div class="compare-grid">
+            <div class="card compare-card">
+              <div class="compare-head">
+                <span class="compare-title">Seeds 20000–20063</span>
+                <span class="micro">64 episodes per agent</span>
+              </div>
+              <div class="compare-cols"><span></span><span>reflux</span><span>pukey-policy</span></div>
+              <div class="cmp-row key"><span>Clear rate</span><span class="v-accent">89.06%</span><span>87.50%</span></div>
+              <div class="cmp-row"><span>Clears</span><span class="v-accent">57 / 64</span><span>56 / 64</span></div>
+              <div class="cmp-row"><span>Zero-death</span><span class="v-accent">46 / 64 (71.88%)</span><span>48 / 64 (75.00%)</span></div>
+              <div class="cmp-row"><span>Mean round</span><span class="v-accent">88.66</span><span>87.11</span></div>
+              <div class="cmp-row"><span>Mean LP</span><span class="v-accent">2.48</span><span>2.47</span></div>
+              <div class="cmp-row"><span>Turns per round</span><span class="v-accent">12.31</span><span>11.92</span></div>
+              <div class="cmp-row"><span>Decisions per ep</span><span class="v-accent">7438.2</span><span>7079.7</span></div>
+              <div class="cmp-row"><span>Wall time (s)</span><span class="v-accent">151.6</span><span>134.8</span></div>
+            </div>
+
+            <div class="card compare-card">
+              <div class="compare-head">
+                <span class="compare-title">Seeds 9200000–9200063</span>
+                <span class="micro">64 episodes per agent</span>
+              </div>
+              <div class="compare-cols"><span></span><span>reflux</span><span>pukey-policy</span></div>
+              <div class="cmp-row key"><span>Clear rate</span><span class="v-accent">90.62%</span><span>93.75%</span></div>
+              <div class="cmp-row"><span>Clears</span><span class="v-accent">58 / 64</span><span>60 / 64</span></div>
+              <div class="cmp-row"><span>Zero-death</span><span class="v-accent">50 / 64 (78.12%)</span><span>47 / 64 (73.44%)</span></div>
+              <div class="cmp-row"><span>Mean round</span><span class="v-accent">90.27</span><span>93.14</span></div>
+              <div class="cmp-row"><span>Mean LP</span><span class="v-accent">2.58</span><span>2.59</span></div>
+              <div class="cmp-row"><span>Turns per round</span><span class="v-accent">12.46</span><span>11.84</span></div>
+              <div class="cmp-row"><span>Decisions per ep</span><span class="v-accent">7650.3</span><span>7546.8</span></div>
+              <div class="cmp-row"><span>Wall time (s)</span><span class="v-accent">138.5</span><span>122.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header"><h2 class="section-title">Read this honestly</h2></div>
+          <div class="card">
+            <div class="mrow">
+              <div class="mrow-main">
+                <div class="mrow-title">Clear rate is parity, not a win.</div>
+                <div class="mrow-sub">Across 128 episodes reflux clears 115 and pukey-policy clears 116. At 64 episodes the error is about ±4–6 points. One or two episodes are inside noise.</div>
+              </div>
+            </div>
+            <div class="mrow">
+              <div class="mrow-main">
+                <div class="mrow-title">Lives and round depth are equal.</div>
+                <div class="mrow-sub">Zero-death 96/128 vs 95/128. Mean LP 2.48/2.58 vs 2.47/2.59. Mean round 88.66/90.27 vs 87.11/93.14. Reflux spends about 3–5% more turns per round and 12–13% more wall time.</div>
+              </div>
+            </div>
+            <div class="mrow">
+              <div class="mrow-main">
+                <div class="mrow-title">The exact search agent does not pay off.</div>
+                <div class="mrow-sub">reflux-search cleared 0/64 on both columns at its default 10 s budget. Budget 0 ms, which is plain reflux, is the best setting.</div>
+              </div>
+            </div>
+            <div class="mrow">
+              <div class="mrow-main">
+                <div class="mrow-title">What reflux adds</div>
+                <div class="mrow-sub">Exact per-turn win chances and outcome splits. Exact Change shelf odds with repeated-Change DP. Full-model card handling. CPU only. No CUDA, no LibTorch.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= START ======================= -->
+      <section id="tab-start" class="tab-pane view-page" role="tabpanel" aria-label="Start" hidden>
+        <h2 class="view-heading">Start</h2>
+        <p class="intro">Build once. Run the binary. Open the local page. No setup, no network.</p>
+
+        <div class="start-grid">
+          <div class="section start-main">
+            <div class="section-header"><h2 class="section-title">Start the web UI</h2></div>
+            <div class="card">
+              <div class="start-step">
+                <span class="step-badge">1</span>
+                <div class="step-body">
+                  <div class="mrow-title">Build the release binary</div>
+                  <div class="code-line"><code>cargo build --release</code><button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy="cargo build --release">Copy</button></div>
+                </div>
+              </div>
+              <div class="start-step">
+                <span class="step-badge">2</span>
+                <div class="step-body">
+                  <div class="mrow-title">Run it from the project folder</div>
+                  <div class="code-line"><code>.\target\release\reflux-solver.exe</code><button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy=".\target\release\reflux-solver.exe">Copy</button></div>
+                  <div class="mrow-sub">With no arguments it starts the local UI and API on port 8787. Add <span class="mono">--port 9000</span> to change the port.</div>
+                </div>
+              </div>
+              <div class="start-step">
+                <span class="step-badge">3</span>
+                <div class="step-body">
+                  <div class="mrow-title">Open the page</div>
+                  <div class="code-line"><a class="code-link" href="http://127.0.0.1:8787" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8787</a><button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy="http://127.0.0.1:8787">Copy</button></div>
+                  <div class="mrow-sub">The page only loads while the solver is running. If it does not open, check that step 2 is still on.</div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="section">
-            <div class="section-header"><h2 class="section-title">Read this honestly</h2></div>
+          <div class="section start-side">
+            <div class="section-header"><h2 class="section-title">Worked example</h2></div>
             <div class="card">
               <div class="mrow">
                 <div class="mrow-main">
-                  <div class="mrow-title">Clear rate is parity, not a win.</div>
-                  <div class="mrow-sub">Across 128 episodes reflux clears 115 and pukey-policy clears 116. At 64 episodes the error is about ±4–6 points. One or two episodes are inside noise.</div>
+                  <div class="mrow-title">Blind pick vs Check</div>
+                  <div class="mrow-sub">A blind pick on this table gives <strong>33.3% win</strong> and <strong>33.3% bust</strong>. Check first gives <strong>50% win</strong>, <strong>0% bust</strong> and <strong>EV 70.3%</strong>.</div>
                 </div>
               </div>
               <div class="mrow">
                 <div class="mrow-main">
-                  <div class="mrow-title">Lives and round depth are equal.</div>
-                  <div class="mrow-sub">Zero-death 96/128 vs 95/128. Mean LP 2.48/2.58 vs 2.47/2.59. Mean round 88.66/90.27 vs 87.11/93.14. Reflux spends about 3–5% more turns per round and 12–13% more wall time.</div>
+                  <div class="mrow-title">Table</div>
+                  <div class="mrow-sub">You: 19 / 23 alcohol. Femme: 41 / 45 alcohol. Shelf: Hellquila, Hellmouth, Hellmouth. Hand: one Check, Lv.1.</div>
                 </div>
               </div>
-              <div class="mrow">
-                <div class="mrow-main">
-                  <div class="mrow-title">The exact search agent does not pay off.</div>
-                  <div class="mrow-sub">reflux-search cleared 0/64 on both columns at its default 10 s budget. Budget 0 ms, which is plain reflux, is the best setting.</div>
-                </div>
-              </div>
-              <div class="mrow">
-                <div class="mrow-main">
-                  <div class="mrow-title">What reflux adds</div>
-                  <div class="mrow-sub">Exact per-turn win chances and outcome splits. Exact Change shelf odds with repeated-Change DP. Full-model card handling. CPU only. No CUDA, no LibTorch.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ======================= START ======================= -->
-        <section id="tab-start" class="tab-pane" role="tabpanel" aria-label="Start" hidden>
-          <p class="intro">Build once. Run the binary. Open the local page. No setup, no network.</p>
-
-          <div class="start-grid">
-            <div class="section start-main">
-              <div class="section-header"><h2 class="section-title">Start the web UI</h2></div>
-              <div class="card">
-                <div class="start-step">
-                  <span class="step-badge">1</span>
-                  <div class="step-body">
-                    <div class="mrow-title">Build the release binary</div>
-                    <div class="code-line"><code>cargo build --release</code><button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy="cargo build --release">Copy</button></div>
-                  </div>
-                </div>
-                <div class="start-step">
-                  <span class="step-badge">2</span>
-                  <div class="step-body">
-                    <div class="mrow-title">Run it from the project folder</div>
-                    <div class="code-line"><code>.\target\release\reflux-solver.exe</code><button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy=".\target\release\reflux-solver.exe">Copy</button></div>
-                    <div class="mrow-sub">With no arguments it starts the local UI and API on port 8787. Add <span class="mono">--port 9000</span> to change the port.</div>
-                  </div>
-                </div>
-                <div class="start-step">
-                  <span class="step-badge">3</span>
-                  <div class="step-body">
-                    <div class="mrow-title">Open the page</div>
-                    <div class="code-line"><code>http://127.0.0.1:8787</code><button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy="http://127.0.0.1:8787">Copy</button></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="section start-side">
-              <div class="section-header"><h2 class="section-title">Worked example</h2></div>
-              <div class="card">
-                <div class="mrow">
-                  <div class="mrow-main">
-                    <div class="mrow-title">Blind pick vs Check</div>
-                    <div class="mrow-sub">A blind pick on this table gives <strong>33.3% win</strong> and <strong>33.3% bust</strong>. Check first gives <strong>50% win</strong>, <strong>0% bust</strong> and <strong>EV 70.3%</strong>.</div>
-                  </div>
-                </div>
-                <div class="mrow">
-                  <div class="mrow-main">
-                    <div class="mrow-title">Table</div>
-                    <div class="mrow-sub">You: 19 / 23 alcohol. Femme: 41 / 45 alcohol. Shelf: Hellquila, Hellmouth, Hellmouth. Hand: one Check, Lv.1.</div>
-                  </div>
-                </div>
-                <div class="card-foot">
-                  <button id="btn-example-start" class="btn btn-primary btn-sm" type="button">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    Load example in Solve
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="section start-wide">
-              <div class="section-header"><h2 class="section-title">Other commands</h2></div>
-              <div class="card">
-                <div class="cmd-row">
-                  <div class="mrow-main"><div class="mrow-title">Solve one state</div><div class="mrow-sub">Print the best action, odds and line from a JSON file.</div></div>
-                  <code>reflux-solver solve examples/turn.json --text</code>
-                </div>
-                <div class="cmd-row">
-                  <div class="mrow-main"><div class="mrow-title">Read the live game</div><div class="mrow-sub">Read-only snapshot of the running game. No game files touched.</div></div>
-                  <code>reflux-solver live --json</code>
-                </div>
-                <div class="cmd-row">
-                  <div class="mrow-main"><div class="mrow-title">Run a campaign</div><div class="mrow-sub">Play seeded 99-round Challenge runs on the simulator.</div></div>
-                  <code>reflux-solver campaign --seeds 20000:64 --agent reflux</code>
-                </div>
-                <div class="cmd-row">
-                  <div class="mrow-main"><div class="mrow-title">Self test</div><div class="mrow-sub">Run a quick built-in sanity check.</div></div>
-                  <code>reflux-solver selftest</code>
-                </div>
+              <div class="card-foot">
+                <button id="btn-example-start" class="btn btn-primary btn-sm" type="button">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  Load example in Solve
+                </button>
               </div>
             </div>
           </div>
 
-          <footer class="footer">
-            <a class="footer-link" href="https://github.com/pathfinding-lol/drunken-goddess-solver" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              <span>Star on GitHub</span>
-            </a>
-            <span class="footer-link footer-static">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>
-              <span>docs/BENCHMARKS.md · docs/API.md</span>
-            </span>
-            <span class="footer-version" id="footer-version">reflux-solver · v0.1.0</span>
-          </footer>
-        </section>
-      </div>
+          <div class="section start-wide">
+            <div class="section-header"><h2 class="section-title">Other commands</h2></div>
+            <div class="card">
+              <div class="cmd-row">
+                <div class="mrow-main"><div class="mrow-title">Solve one state</div><div class="mrow-sub">Print the best action, odds and line from a JSON file.</div></div>
+                <code>reflux-solver solve examples/turn.json --text</code>
+              </div>
+              <div class="cmd-row">
+                <div class="mrow-main"><div class="mrow-title">Read the live game</div><div class="mrow-sub">Read-only snapshot of the running game. No game files touched.</div></div>
+                <code>reflux-solver live --json</code>
+              </div>
+              <div class="cmd-row">
+                <div class="mrow-main"><div class="mrow-title">Run a campaign</div><div class="mrow-sub">Play seeded 99-round Challenge runs on the simulator.</div></div>
+                <code>reflux-solver campaign --seeds 20000:64 --agent reflux</code>
+              </div>
+              <div class="cmd-row">
+                <div class="mrow-main"><div class="mrow-title">Self test</div><div class="mrow-sub">Run a quick built-in sanity check.</div></div>
+                <code>reflux-solver selftest</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <a class="footer-link" href="https://github.com/pathfinding-lol/drunken-goddess-solver" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>Star on GitHub</span>
+          </a>
+          <span class="footer-link footer-static">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>
+            <span>docs/BENCHMARKS.md · docs/API.md</span>
+          </span>
+          <span class="footer-version" id="footer-version">reflux-solver · v0.1.0</span>
+        </footer>
+      </section>
     </main>
   </div>
-
-  <!-- ============ MONOCHROME MOBILE BOTTOM TAB BAR ============ -->
-  <nav class="mnav" aria-label="Views">
-    <button class="tab mnav-tab is-active" type="button" data-tab="solve" aria-label="Solve">
-      <span class="mnav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      <span class="mnav-label">Solve</span>
-    </button>
-    <button class="tab mnav-tab" type="button" data-tab="campaign" aria-label="Campaign">
-      <span class="mnav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
-      <span class="mnav-label">Campaign</span>
-    </button>
-    <button class="tab mnav-tab" type="button" data-tab="start" aria-label="Start">
-      <span class="mnav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
-      <span class="mnav-label">Start</span>
-    </button>
-  </nav>
 
   <script src="/app.js"></script>
 </body>
